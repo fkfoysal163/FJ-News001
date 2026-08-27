@@ -6,7 +6,7 @@ const jobListTable = document.getElementById('job-list-table');
 
 // ImgBB API-তে গ্যালারির ছবি আপলোড করার হেল্পার ফাংশন
 async function uploadImageToImgBB(file) {
-    const apiKey = "YOUR_IMGBB_API_KEY"; // আপনার ImgBB API Key এখানে দিন
+    const apiKey = "2f0f5ccc79557e70b1bed84c13148b6b"; // আপনার ImgBB API Key এখানে দিন
     const formData = new FormData();
     formData.append("image", file);
 
