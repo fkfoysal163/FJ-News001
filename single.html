@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সংবাদ ও চাকরির বিস্তারিত - বাংলা নিউজ ২৪</title>
+
+    <!-- Google Fonts & Bootstrap -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <!-- হেডার -->
+    <header class="main-header py-3 bg-white border-bottom shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="navbar-brand d-flex align-items-center">
+                <div class="brand-text">
+                    <h1 class="h3 fw-bold text-danger m-0">বাংলা নিউজ ২৪</h1>
+                    <small class="text-secondary fs-6">সর্বশেষ সংবাদ ও চাকরির তথ্য</small>
+                </div>
+            </a>
+            <a href="index.html" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fas fa-home me-1"></i> হোম পেজ</a>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- লোডার স্পিনার -->
+                <div id="loading-spinner" class="text-center py-5">
+                    <div class="spinner-border text-danger" role="status"></div>
+                    <p class="mt-2 text-muted">তথ্য লোড হচ্ছে...</p>
+                </div>
+
+                <!-- মূল কন্টেন্ট এলাকা -->
+                <article id="news-details-container" class="bg-white p-3 p-md-4 rounded border shadow-sm d-none">
+
+                    <!-- ক্যাটাগরি ব্যাজ -->
+                    <div class="mb-2">
+                        <span id="news-category" class="badge bg-primary fs-6 px-3 py-2">সরকারি চাকরি</span>
+                    </div>
+
+                    <!-- শিরোনাম -->
+                    <h1 id="news-title" class="fw-bold mb-3 h3 text-dark">শিরোনাম লোড হচ্ছে...</h1>
+
+                    <!-- মেটা ইনফো -->
+                    <div class="text-muted small border-top border-bottom py-2 mb-3 d-flex flex-wrap gap-3">
+                        <span><i class="far fa-building me-1"></i> <span id="meta-company">ডেস্ক রিপোর্ট</span></span>
+                        <span><i class="far fa-calendar-alt me-1"></i> প্রকাশিত: <span id="news-date">আজ</span></span>
+                        <span id="meta-deadline-wrapper" class="d-none"><i class="far fa-clock text-danger me-1"></i> আবেদনের শেষ তারিখ: <span id="meta-deadline" class="text-danger fw-bold">-</span></span>
+                    </div>
+
+                    <!-- ব্যানার/সংবাদের ছবি -->
+                    <div id="news-image-container" class="mb-4 text-center">
+                        <img id="news-image" src="" class="img-fluid rounded w-100 object-fit-cover" style="max-height: 450px;" alt="Job Image">
+                    </div>
+
+                    <!-- সোশ্যাল মিডিয়া শেয়ার বাটন -->
+                    <div class="share-buttons-container bg-light p-3 rounded my-4 border">
+                        <span class="fw-bold d-block mb-2 text-dark"><i class="fas fa-share-alt text-danger me-2"></i>পোস্টটি শেয়ার করুন:</span>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a id="share-facebook" href="#" target="_blank" class="btn btn-sm btn-primary"><i class="fab fa-facebook-f me-1"></i> Facebook</a>
+                            <a id="share-whatsapp" href="#" target="_blank" class="btn btn-sm btn-success"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
+                            <a id="share-twitter" href="#" target="_blank" class="btn btn-sm btn-dark"><i class="fab fa-x-twitter me-1"></i> Twitter</a>
+                            <button id="share-copy" class="btn btn-sm btn-outline-secondary"><i class="fas fa-link me-1"></i> লিঙ্ক কপি করুন</button>
+                        </div>
+                    </div>
+
+                    <!-- ================= চাকরির বিশেষ টেবিল ও ডাটা সেকশন (শুধু জব নিউজের জন্য) ================= -->
+                    <div id="job-details-wrapper" class="d-none">
+
+                        <!-- এক নজরে সকল তথ্য টেবিল -->
+                        <div class="card border-primary mb-4">
+                            <div class="card-header bg-primary text-white text-center fw-bold py-2">
+                                এক নজরে সকল তথ্য
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table table-bordered table-striped m-0 align-middle small">
+                                    <tbody>
+                                        <tr><th width="30%">প্রতিষ্ঠান:</th><td id="tbl-company">-</td></tr>
+                                        <tr><th>পদের নাম:</th><td id="tbl-job-title">-</td></tr>
+                                        <tr><th>পদ সংখ্যা:</th><td id="tbl-vacancy">-</td></tr>
+                                        <tr><th>শিক্ষাগত যোগ্যতা:</th><td id="tbl-education">-</td></tr>
+                                        <tr><th>অভিজ্ঞতা:</th><td id="tbl-experience">-</td></tr>
+                                        <tr><th>বয়সসীমা:</th><td id="tbl-age">-</td></tr>
+                                        <tr><th>বেতন স্কেল:</th><td id="tbl-salary">-</td></tr>
+                                        <tr><th>চাকরির ধরন:</th><td id="tbl-job-type">-</td></tr>
+                                        <tr><th>কর্মস্থল:</th><td id="tbl-location">-</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- চাকরির বিবরণ -->
+                        <div id="job-desc-section" class="mb-4 d-none">
+                            <h4 class="h5 fw-bold text-primary border-start border-4 border-primary ps-2 mb-2">চাকরির বিবরণ</h4>
+                            <p id="job-desc-text" class="text-muted lh-base"></p>
+                        </div>
+
+                        <!-- দায়িত্বসমূহ -->
+                        <div id="job-resp-section" class="mb-4 d-none">
+                            <h4 class="h5 fw-bold text-primary border-start border-4 border-primary ps-2 mb-2">দায়িত্বসমূহ</h4>
+                            <div id="job-resp-text" class="text-muted lh-base"></div>
+                        </div>
+
+                        <!-- অন্যান্য যোগ্যতা ও শর্তাবলী -->
+                        <div id="job-req-section" class="mb-4 d-none">
+                            <h4 class="h5 fw-bold text-primary border-start border-4 border-primary ps-2 mb-2">অন্যান্য যোগ্যতা ও শর্তাবলী</h4>
+                            <div id="job-req-text" class="text-muted lh-base"></div>
+                        </div>
+
+                        <!-- আবেদন পদ্ধতি ও বাটন -->
+                        <div class="bg-light p-3 rounded border mb-4">
+                            <h5 class="fw-bold text-dark mb-2"><i class="fas fa-paper-plane text-primary me-2"></i>আবেদন পদ্ধতি</h5>
+                            <p id="job-apply-instruction" class="small text-muted mb-3">আগ্রহী প্রার্থীদের অনলাইনে নির্ধারিত ওয়েবসাইটের মাধ্যমে ফরম পূরণ করে আবেদন করতে হবে।</p>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="#" id="btn-apply-online" target="_blank" class="btn btn-success btn-sm fw-bold d-none">
+                                    <i class="fas fa-globe me-1"></i> অনলাইনে আবেদন করুন
+                                </a>
+                                <a href="#" id="btn-circular-pdf" target="_blank" class="btn btn-outline-secondary btn-sm fw-bold d-none">
+                                    <i class="fas fa-file-pdf me-1"></i> মূল সার্কুলার/নোটিশ
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- ================= জবের সেকশন শেষ ================= -->
+
+                    <!-- সাধারণ নিউজের ডেসক্রিপশন (জব বাদে অন্য সব নিউজে দেখাবে) -->
+                    <div id="general-news-content" class="lh-lg fs-5 text-dark" style="white-space: pre-line;"></div>
+
+                    <!-- 👇 সম্পর্কিত পোস্ট / রিলেটেড নিউজ সেকশন (এখানে যুক্ত করা হয়েছে) 👇 -->
+                    <div class="related-posts-section mt-5 border-top pt-4">
+                        <h4 class="h5 fw-bold text-danger border-start border-4 border-danger ps-2 mb-3">
+                            <i class="fas fa-layer-group me-2"></i>সম্পর্কিত অন্যান্য খবর ও চাকরি
+                        </h4>
+                        <div class="row g-3" id="related-posts-container">
+                            <!-- জাভাস্ক্রিপ্ট দিয়ে কার্ডগুলো dynamically লোড হবে -->
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- ব্যাক বাটন -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="btn btn-secondary btn-sm rounded-pill px-3"><i class="fas fa-arrow-left me-1"></i> প্রচ্ছদে ফিরে যান</a>
+                    </div>
+                </article>
+
+                <!-- এরর মেসেজ -->
+                <div id="news-error" class="alert alert-danger text-center py-4 d-none">
+                    <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                    <h4>সংবাদ বা তথ্যটি পাওয়া যায়নি!</h4>
+                    <a href="index.html" class="btn btn-danger btn-sm mt-2">হোম পেজে যান</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ফুটার সেকশন -->
+<footer class="bg-dark text-white pt-5 pb-3 mt-5 border-top border-4 border-danger">
+    <div class="container">
+        <div class="row g-4">
+            <!-- ব্র্যান্ড ও বর্ণনা -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-danger mb-3">বাংলা নিউজ ২৪</h5>
+                <p class="small text-light-50 lh-base">
+                    সর্বশেষ দেশের খবর, সরকারি ও বেসরকারি চাকরির সঠিক এবং নির্ভরযোগ্য তথ্য সবার আগে পেতে আমাদের সাথেই থাকুন।
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- গুরুত্বপূর্ণ লিঙ্ক -->
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold text-light mb-3">গুরুত্বপূর্ণ লিঙ্ক</h5>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="index.html" class="text-decoration-none text-light-50"><i class="fas fa-chevron-right text-danger me-2"></i>হোম পেজ</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-light-50"><i class="fas fa-chevron-right text-danger me-2"></i>সরকারি চাকরি</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-light-50"><i class="fas fa-chevron-right text-danger me-2"></i>বেসরকারি চাকরি</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-light-50"><i class="fas fa-chevron-right text-danger me-2"></i>গোপনীয়তা নীতি (Privacy Policy)</a></li>
+                </ul>
+            </div>
+
+            <!-- যোগাযোগ -->
+            <div class="col-lg-4 col-md-12">
+                <h5 class="fw-bold text-light mb-3">যোগাযোগ</h5>
+                <p class="small text-light-50 mb-1"><i class="fas fa-envelope me-2 text-danger"></i>info@banglanews24.com</p>
+                <p class="small text-light-50"><i class="fas fa-map-marker-alt me-2 text-danger"></i>ঢাকা, বাংলাদেশ</p>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <!-- কপিরাইট অংশ -->
+        <div class="row align-items-center">
+            <div class="col-md-12 text-center">
+                <p class="small text-muted mb-0">
+                    &copy; <span id="current-year"></span> **বাংলা নিউজ ২৪** | সর্বস্বত্ব সংরক্ষিত।
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="single.js"></script>
+</body>
+</html>

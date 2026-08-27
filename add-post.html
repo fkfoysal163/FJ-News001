@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জব অ্যাডমিন প্যানেল - বাংলা নিউজ ২৪</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="fas fa-briefcase me-2"></i>নতুন চাকরির খবর পোস্ট করুন</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form id="job-post-form">
+                        
+                        <div class="row g-3">
+                            <!-- 1. title -->
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">চাকরির শিরোনাম (title) *</label>
+                                <input type="text" id="title" class="form-control" placeholder="যেমন: মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তরে নিয়োগ" required>
+                            </div>
+                            <!-- 2. categoryName -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">ক্যাটাগরি (categoryName)</label>
+                                <select id="categoryName" class="form-select">
+                                    <option value="সরকারি চাকরি">সরকারি চাকরি</option>
+                                    <option value="বেসরকারি চাকরি">বেসরকারি চাকরি</option>
+                                    <option value="ব্যাংক চাকরি">ব্যাংক চাকরি</option>
+                                    <option value="এনজিও চাকরি">এনজিও চাকরি</option>
+                                </select>
+                            </div>
+
+                            <!-- 3. company -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">প্রতিষ্ঠান (company)</label>
+                                <input type="text" id="company" class="form-control" placeholder="যেমন: মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর (DNC)">
+                            </div>
+                            <!-- 4. vacancy -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">শূন্যপদ (vacancy)</label>
+                                <input type="text" id="vacancy" class="form-control" placeholder="যেমন: ৪১ জন">
+                            </div>
+
+                            <!-- 5. publishedDate -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">প্রকাশের তারিখ (publishedDate)</label>
+                                <input type="text" id="publishedDate" class="form-control" placeholder="যেমন: ২০ আগস্ট, ২০২৬">
+                            </div>
+                            <!-- 6. updatedDate -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">সর্বশেষ আপডেট (updatedDate)</label>
+                                <input type="text" id="updatedDate" class="form-control" placeholder="যেমন: ২১ আগস্ট, ২০২৬">
+                            </div>
+                            <!-- 7. deadline -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">আবেদনের শেষ তারিখ (deadline)</label>
+                                <input type="text" id="deadline" class="form-control" placeholder="যেমন: ২০ সেপ্টেম্বর, ২০২৬">
+                            </div>
+
+                            <!-- 8. salary -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">বেতন (salary)</label>
+                                <input type="text" id="salary" class="form-control" placeholder="যেমন: ১২,৫০০-৩০,২৩০ টাকা">
+                            </div>
+                            <!-- 9. jobType -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">চাকরির ধরন (jobType)</label>
+                                <input type="text" id="jobType" class="form-control" placeholder="যেমন: ফুল-টাইম (সরকারি)">
+                            </div>
+                            <!-- 10. location -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">কর্মস্থল (location)</label>
+                                <input type="text" id="location" class="form-control" placeholder="যেমন: বাংলাদেশ (বিভিন্ন জেলা)">
+                            </div>
+
+                            <!-- 11. education -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">শিক্ষাগত যোগ্যতা (education)</label>
+                                <input type="text" id="education" class="form-control" placeholder="যেমন: স্নাতক/সমমান ডিগ্রি">
+                            </div>
+                            <!-- 12. experience -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">অভিজ্ঞতা (experience)</label>
+                                <input type="text" id="experience" class="form-control" placeholder="যেমন: প্রযোজ্য নয় বা ২ বছরের অভিজ্ঞতা">
+                            </div>
+
+                            <!-- Image File Input (ImgBB Upload) -->
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">গ্যালারি থেকে ছবি সিলেক্ট করুন (ImgBB-তে আপলোড হবে)</label>
+                                <input type="file" id="imageFile" class="form-control" accept="image/*">
+                            </div>
+
+                            <!-- Featured Post Switch -->
+                            <div class="col-md-12">
+                                <div class="form-check form-switch bg-white p-3 border rounded">
+                                    <input class="form-check-input ms-0 me-2" type="checkbox" id="isFeatured">
+                                    <label class="form-check-label fw-bold text-danger" for="isFeatured">প্রধান খবর (Featured Post) হিসেবে হোমে দেখান</label>
+                                </div>
+                            </div>
+
+                            <!-- 13. description -->
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">চাকরির বিস্তারিত (description)</label>
+                                <textarea id="description" class="form-control" rows="3" placeholder="চাকরির মূল বিবরণ লিখুন..."></textarea>
+                            </div>
+
+                            <!-- 14. responsibilities -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">দায়িত্বসমূহ (responsibilities)</label>
+                                <textarea id="responsibilities" class="form-control" rows="3" placeholder="নতুন লাইনে একটি করে দায়িত্ব লিখুন..."></textarea>
+                            </div>
+                            <!-- 15. requirements -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">প্রয়োজনীয় যোগ্যতা (requirements)</label>
+                                <textarea id="requirements" class="form-control" rows="3" placeholder="প্রয়োজনীয় শর্তাবলী লিখুন..."></textarea>
+                            </div>
+
+                            <!-- 16. benefits -->
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">সুযোগ-সুবিধা (benefits)</label>
+                                <textarea id="benefits" class="form-control" rows="2" placeholder="উৎসব ভাতা, চিকিৎসা ভাতা ইত্যাদি..."></textarea>
+                            </div>
+
+                            <!-- 17. applicationProcess -->
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">আবেদন পদ্ধতি (applicationProcess)</label>
+                                <textarea id="applicationProcess" class="form-control" rows="2" placeholder="যেমন: আগ্রহী প্রার্থীদের অনলাইনে আবেদন ফরম পূরণ করতে হবে..."></textarea>
+                            </div>
+
+                            <!-- 18. applyLink -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">অনলাইনে আবেদন করুন (applyLink)</label>
+                                <input type="url" id="applyLink" class="form-control" placeholder="https://apply-link.com">
+                            </div>
+                            <!-- 19. sourceLink -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">অফিসিয়াল ওয়েবসাইট / লিংক (sourceLink)</label>
+                                <input type="url" id="sourceLink" class="form-control" placeholder="https://official-website.gov.bd">
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" id="btn-submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                                <i class="fas fa-paper-plane me-2"></i>পাবলিশ করুন
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- পোস্ট ডিলিট করার সেকশন -->
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-list me-2"></i>সকল চাকরির তালিকা (ম্যানেজ ও ডিলিট করুন)</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>শিরোনাম</th>
+                                    <th>প্রতিষ্ঠান</th>
+                                    <th>ক্যাটাগরি</th>
+                                    <th class="text-end">অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="job-list-table">
+                                <tr>
+                                    <td colspan="4" class="text-center py-3 text-muted">ডাটা লোড হচ্ছে...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script type="module" src="add-post.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* ==========================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================== */
+
+/* ১. বড় স্ক্রিন / ডেস্কটপ (Large Screens - 992px and up) */
+@media (min-width: 992px) {
+    .navbar-nav .nav-link {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}
+
+/* ২. ট্যাবলেট ও মাঝারি স্ক্রিন (Medium Screens - 768px to 991px) */
+@media (max-width: 991.98px) {
+    .top-bar {
+        font-size: 0.85rem;
+    }
+    
+    .top-search input {
+        width: 140px;
+    }
+
+    .main-header {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .brand-text h1 {
+        font-size: 1.5rem;
+    }
+
+    .news-card-img-wrapper {
+        height: 180px;
+    }
+}
+
+/* ৩. মোবাইল ফোন (Small Screens - 767.98px and below) */
+@media (max-width: 767.98px) {
+    /* টপ বার মোবাইল লেআউট */
+    .top-bar .container {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .top-search {
+        width: 100%;
+    }
+
+    .top-search form {
+        width: 100%;
+    }
+
+    .top-search input {
+        width: 100% !important;
+    }
+
+    /* হেডার ও লোগো সেন্টার করা */
+    .main-header .container {
+        justify-content: center !important;
+        text-align: center;
+    }
+
+    .brand-text h1 {
+        font-size: 1.35rem;
+    }
+
+    .brand-text small {
+        font-size: 0.8rem !important;
+    }
+
+    /* নেভিগেশন ড্রয়ার ও মেনু */
+    .navbar {
+        padding: 8px 15px;
+    }
+
+    .navbar-collapse {
+        background-color: #1a1e21;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 15px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dropdown-menu {
+        background-color: #2b3035;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 5px;
+    }
+
+    .dropdown-item {
+        color: #e0e0e0;
+        padding: 8px 20px;
+    }
+
+    .dropdown-item:hover {
+        background-color: #0d6efd;
+    }
+
+    /* ব্রেকিং নিউজ মোবাইল ফন্ট */
+    .breaking-news-bar {
+        font-size: 0.9rem;
+    }
+
+    .breaking-news-bar .badge {
+        font-size: 0.75rem !important;
+        padding: 5px 8px;
+    }
+
+    /* নিউজ কার্ড মোবাইল সাইজ */
+    .news-card-img-wrapper {
+        height: 190px;
+    }
+
+    .news-card-title {
+        font-size: 1.1rem;
+    }
+}
+
+/* ৪. অতি ছোট মোবাইল (Extra Small Screens - 480px and below) */
+@media (max-width: 480px) {
+    .current-date {
+        font-size: 0.8rem;
+    }
+
+    .news-card-img-wrapper {
+        height: 160px;
+    }
+}
+
+/* মোবাইল অফক্যানভাস কাস্টম ডিজাইন */
+@media (max-width: 991.98px) {
+    .offcanvas-start {
+        width: 280px !important;
+    }
+    
+    .news-card-img-wrapper {
+        height: 220px !important;
+    }
+    
+    .breaking-news-bar {
+        font-size: 14px;
+    }
+}
